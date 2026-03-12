@@ -2,9 +2,8 @@ import time
 # create 2 files: dictionary file and output file
 print("Enter 12 letters for the field (4 sides with 3 letters each):")
 field = input()
-
+print("The calculation started. Please wait...")
 dict_file = "words.txt"  # name of your dictionary
-#output_file = "output.txt"  # name of the output file
 min_word_len = 3
 max_words_in_sol = 7
 new_letter_in_each_word = True
@@ -119,7 +118,7 @@ def find_solutions(field, words, max_words, new_letter_in_each_word):
 
 # writes found solutions to the output file
 def write_solutions(solutions):
-    filename = "output_" + time.strftime("%Y-%m-%d_%H-%M-%S") + ".txt"
+    filename = "output_" + time.strftime("%Y-%m-%d_%H-%M-%S") + f'max_words_in_sol = {max_words_in_sol}' + ".txt"
     with open(filename, "w") as f:
         for s in solutions:
             f.write(" ".join(s) + "\n")
